@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no functionality.",
+  "feature_evidence.json": "Lists implemented Valentine features and the frontend files involved.",
+  "frontend-file-summaries.txt": "Provides short descriptions for key frontend Valentine-related components.",
+  "frontend/index.css": "Tailwind base setup with theme variables and global styles.",
+  "frontend/index.html": "Basic HTML entry point loading the React app.",
+  "frontend/src/App.tsx": "Renders the single-screen ValentinePage component.",
+  "frontend/src/components/valentine/FloatingHeartsBackground.tsx": "Creates 15 animated floating hearts with staggered timings.",
+  "frontend/src/components/valentine/HeartExplosion.tsx": "Generates a burst of 12 animated hearts on mount.",
+  "frontend/src/components/valentine/useEvasiveNoButton.ts": "Custom hook that repositions the NO button randomly to evade interactions.",
+  "frontend/src/hooks/useActor.ts": "Manages backend actor creation and refresh based on identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity auth, context, and login/logout handling.",
+  "frontend/src/index.css": "Defines Valentine-themed colors, layout styles, and animations for the page.",
+  "frontend/src/main.tsx": "Sets up React root rendering with React Query and Internet Identity providers around the App component.",
+  "frontend/src/pages/ValentinePage.tsx": "Interactive Valentine page with YES/NO buttons where NO evades and YES triggers a success message and animations.",
+  "frontend/tailwind.config.js": "Tailwind config defining theme extensions, custom colors, animations, and plugin usage for the project.",
+  "project_state.json": "Tracks project metadata, feature definitions, and requirements for the interactive Valentine page."
+}

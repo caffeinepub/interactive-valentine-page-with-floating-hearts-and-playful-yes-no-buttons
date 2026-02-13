@@ -1,0 +1,420 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.625rem;
+        
+        /* Valentine's Day themed colors - soft purple palette */
+        --valentine-purple-light: oklch(0.92 0.08 310);
+        --valentine-purple-medium: oklch(0.75 0.15 310);
+        --valentine-purple-dark: oklch(0.55 0.20 310);
+        --valentine-white: oklch(0.99 0 0);
+        --valentine-text: oklch(0.25 0.05 310);
+        
+        --background: 1 0 0;
+        --foreground: 0.145 0 0;
+        --card: 1 0 0;
+        --card-foreground: 0.145 0 0;
+        --popover: 1 0 0;
+        --popover-foreground: 0.145 0 0;
+        --primary: 0.55 0.20 310;
+        --primary-foreground: 0.99 0 0;
+        --secondary: 0.92 0.08 310;
+        --secondary-foreground: 0.25 0.05 310;
+        --muted: 0.97 0 0;
+        --muted-foreground: 0.556 0 0;
+        --accent: 0.75 0.15 310;
+        --accent-foreground: 0.99 0 0;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.922 0 0;
+        --input: 0.922 0 0;
+        --ring: 0.75 0.15 310;
+        --chart-1: 0.646 0.222 41.116;
+        --chart-2: 0.6 0.118 184.704;
+        --chart-3: 0.398 0.07 227.392;
+        --chart-4: 0.828 0.189 84.429;
+        --chart-5: 0.769 0.188 70.08;
+        --sidebar: 0.985 0 0;
+        --sidebar-foreground: 0.145 0 0;
+        --sidebar-primary: 0.205 0 0;
+        --sidebar-primary-foreground: 0.985 0 0;
+        --sidebar-accent: 0.97 0 0;
+        --sidebar-accent-foreground: 0.205 0 0;
+        --sidebar-border: 0.922 0 0;
+        --sidebar-ring: 0.708 0 0;
+    }
+
+    .dark {
+        --valentine-purple-light: oklch(0.35 0.15 310);
+        --valentine-purple-medium: oklch(0.55 0.20 310);
+        --valentine-purple-dark: oklch(0.75 0.15 310);
+        --valentine-white: oklch(0.20 0.02 310);
+        --valentine-text: oklch(0.90 0.05 310);
+        
+        --background: 0.145 0 0;
+        --foreground: 0.985 0 0;
+        --card: 0.205 0 0;
+        --card-foreground: 0.985 0 0;
+        --popover: 0.269 0 0;
+        --popover-foreground: 0.985 0 0;
+        --primary: 0.75 0.15 310;
+        --primary-foreground: 0.20 0.02 310;
+        --secondary: 0.35 0.15 310;
+        --secondary-foreground: 0.90 0.05 310;
+        --muted: 0.269 0 0;
+        --muted-foreground: 0.708 0 0;
+        --accent: 0.55 0.20 310;
+        --accent-foreground: 0.90 0.05 310;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.205 0 0;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.55 0.20 310;
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        --sidebar: 0.205 0 0;
+        --sidebar-foreground: 0.985 0 0;
+        --sidebar-primary: 0.488 0.243 264.376;
+        --sidebar-primary-foreground: 0.985 0 0;
+        --sidebar-accent: 0.269 0 0;
+        --sidebar-accent-foreground: 0.985 0 0;
+        --sidebar-border: 1 0 0 / 10%;
+        --sidebar-ring: 0.439 0 0;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+}
+
+/* Valentine's Day Page Styles */
+
+/* Main container with gradient background */
+.valentine-container {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, 
+        var(--valentine-purple-light) 0%, 
+        var(--valentine-white) 50%, 
+        var(--valentine-purple-light) 100%);
+    overflow: hidden;
+}
+
+/* Main content area - centered */
+.valentine-content {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* Question state wrapper */
+.valentine-question-wrapper {
+    text-align: center;
+    animation: fadeInScale 0.6s ease-out;
+}
+
+/* Main question text with romantic styling */
+.valentine-question {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--valentine-text);
+    margin-bottom: 3rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px oklch(0.5 0.1 310 / 0.15);
+}
+
+/* Buttons container - relative positioning for YES, absolute for NO */
+.valentine-buttons-container {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+    min-height: 60px;
+}
+
+/* YES button styling */
+.valentine-yes-button {
+    background: var(--valentine-purple-dark);
+    color: var(--valentine-white);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1.5rem 3rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 16px oklch(0.55 0.20 310 / 0.3);
+    transition: all 0.3s ease;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.valentine-yes-button:hover {
+    background: var(--valentine-purple-medium);
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px oklch(0.55 0.20 310 / 0.4);
+}
+
+/* NO button styling - will be positioned absolutely by hook */
+.valentine-no-button {
+    background: var(--valentine-white);
+    color: var(--valentine-text);
+    border: 2px solid var(--valentine-purple-medium);
+    font-size: 1.25rem;
+    font-weight: 600;
+    padding: 1.5rem 3rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 16px oklch(0.5 0.1 310 / 0.2);
+    cursor: pointer;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    z-index: 100;
+}
+
+/* Success state wrapper */
+.valentine-success-wrapper {
+    text-align: center;
+    animation: fadeInScale 0.8s ease-out;
+    position: relative;
+}
+
+/* Success message */
+.valentine-success-message {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 700;
+    color: var(--valentine-text);
+    margin-bottom: 2rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px oklch(0.5 0.1 310 / 0.15);
+}
+
+/* Meme image container */
+.valentine-meme-container {
+    margin-top: 2rem;
+    animation: fadeIn 1s ease-out 0.3s both;
+}
+
+.valentine-meme-image {
+    max-width: 100%;
+    width: 400px;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 8px 32px oklch(0.5 0.1 310 / 0.3);
+    border: 4px solid var(--valentine-white);
+}
+
+/* Footer styling */
+.valentine-footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--valentine-text);
+    font-size: 0.875rem;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.valentine-footer p {
+    margin: 0.25rem 0;
+}
+
+.valentine-footer-link {
+    color: var(--valentine-purple-dark);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.valentine-footer-link:hover {
+    color: var(--valentine-purple-medium);
+    text-decoration: underline;
+}
+
+.valentine-footer-year {
+    opacity: 0.7;
+    font-size: 0.75rem;
+}
+
+/* Floating Hearts Background */
+.floating-hearts-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+    will-change: transform, opacity;
+}
+
+.floating-heart-small {
+    font-size: 1.5rem;
+}
+
+.floating-heart-medium {
+    font-size: 2rem;
+}
+
+.floating-heart-large {
+    font-size: 2.5rem;
+}
+
+/* Floating animation - optimized for mobile performance */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Heart Explosion Animation */
+.heart-explosion-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.explosion-heart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 2rem;
+    animation: explode 1.5s ease-out forwards;
+    will-change: transform, opacity;
+}
+
+/* Explosion animation - hearts burst outward in all directions */
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: 
+            translate(
+                calc(cos(var(--explosion-angle)) * 200px),
+                calc(sin(var(--explosion-angle)) * 200px)
+            )
+            scale(1.5)
+            rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Fade in scale animation for content */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Simple fade in animation */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+    .valentine-question {
+        margin-bottom: 2rem;
+    }
+    
+    .valentine-buttons-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .valentine-yes-button,
+    .valentine-no-button {
+        font-size: 1.125rem;
+        padding: 1.25rem 2.5rem;
+    }
+    
+    .valentine-meme-image {
+        width: 100%;
+        max-width: 320px;
+    }
+    
+    .floating-heart-small {
+        font-size: 1.25rem;
+    }
+    
+    .floating-heart-medium {
+        font-size: 1.75rem;
+    }
+    
+    .floating-heart-large {
+        font-size: 2rem;
+    }
+}
+
+/* Ensure smooth performance on mobile */
+@media (prefers-reduced-motion: reduce) {
+    .floating-heart,
+    .explosion-heart,
+    .valentine-question-wrapper,
+    .valentine-success-wrapper {
+        animation: none;
+    }
+    
+    .valentine-no-button {
+        transition: none;
+    }
+}

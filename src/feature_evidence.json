@@ -1,0 +1,87 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-screen-fully-responsive-valentine-page-in-the-react-frontend-that-matches-the-requested-look-a-soft-purple-to-white-gradient-background-a-cute-romantic-font-style-no-external-cdns-centered-main-prompt-text-will-you-be-my-valentine-and-smooth-floating-heart-animations-in-the-background-that-perform-well-on-mobile-chrome-android-and-desktop",
+      "featureTitle": "Create a single-screen, fully responsive Valentine page in the React frontend that matches the requested look: a soft purple-to-white gradient background, a cute romantic font style (no external CDNs), centered main prompt text “Will you be my Valentine? 💜”, and smooth floating heart animations in the background that perform well on mobile Chrome (Android) and desktop.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/valentine/FloatingHeartsBackground.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/ValentinePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-two-button-interaction-under-the-prompt-with-labels-yes-and-no-the-yes-button-remains-stationary-while-the-no-button-moves-to-a-random-on-screen-position-whenever-the-user-hovers-it-tries-to-click-it-or-on-touch-devices-taps-near-on-it-making-it-effectively-unclickable",
+      "featureTitle": "Implement the two-button interaction under the prompt with labels “YES 💜” and “NO 😢”: the YES button remains stationary, while the NO button moves to a random on-screen position whenever the user hovers it, tries to click it, or (on touch devices) taps near/on it, making it effectively unclickable.",
+      "files": [
+        "frontend/src/components/valentine/useEvasiveNoButton.ts",
+        "frontend/src/index.css",
+        "frontend/src/pages/ValentinePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-yes-button-is-clicked-hide-the-original-question-and-both-buttons-and-show-a-new-centered-success-state-containing-1-a-large-message-good-choice-2-a-cute-meme-image-loaded-from-a-placeholder-image-url-and-3-a-small-heart-explosion-animation-triggered-at-the-time-of-the-yes-click",
+      "featureTitle": "When the YES button is clicked, hide the original question and both buttons, and show a new centered success state containing: (1) a large message “Good Choice 😍💜”, (2) a cute meme image loaded from a placeholder image URL, and (3) a small heart explosion animation triggered at the time of the YES click.",
+      "files": [
+        "frontend/src/components/valentine/HeartExplosion.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/ValentinePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-code-quality-and-maintainability-keep-the-implementation-cleanly-structured-and-well-commented-with-animation-and-interaction-logic-encapsulated-e-g-in-a-dedicated-page-component-and-helper-functions-and-ensure-it-runs-without-backend-dependencies",
+      "featureTitle": "Ensure code quality and maintainability: keep the implementation cleanly structured and well-commented, with animation and interaction logic encapsulated (e.g., in a dedicated page component and helper functions), and ensure it runs without backend dependencies.",
+      "files": [
+        "frontend/src/components/valentine/FloatingHeartsBackground.tsx",
+        "frontend/src/components/valentine/HeartExplosion.tsx",
+        "frontend/src/components/valentine/useEvasiveNoButton.ts",
+        "frontend/src/pages/ValentinePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
