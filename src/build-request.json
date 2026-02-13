@@ -1,91 +1,34 @@
 {
   "kind": "build_request",
-  "title": "Interactive Valentine page with floating hearts and playful YES/NO buttons",
+  "title": "Replace success-state placeholder meme with uploaded photo",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create a single-screen, fully responsive Valentine page in the React frontend that matches the requested look: a soft purple-to-white gradient background, a cute romantic font style (no external CDNs), centered main prompt text “Will you be my Valentine? 💜”, and smooth floating heart animations in the background that perform well on mobile Chrome (Android) and desktop.",
+      "id": "REQ-5",
+      "text": "Replace the success-state placeholder meme image in the Valentine page with the user-uploaded photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" by adding it as a frontend static asset and updating the success-state <img> to reference the local asset (not an external URL).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-6"
         ],
         "quotes": [
-          "The page should have a soft purple and white gradient background with floating heart animations and a cute romantic font style, fully responsive and smooth animated.",
-          "In the center, display the message “Will you be my Valentine? 💜”"
+          "can u add this photo  in place of that valentine meme image"
         ]
       },
       "acceptanceCriteria": [
-        "On mobile and desktop viewports, the prompt is centered vertically and horizontally with consistent spacing.",
-        "Background is a purple/white gradient and includes multiple floating heart elements moving smoothly without jank.",
-        "No external libraries/CDNs are used for fonts or animations; all styling/animation is implemented within the app’s codebase (e.g., Tailwind + local CSS)."
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "text": "Implement the two-button interaction under the prompt with labels “YES 💜” and “NO 😢”: the YES button remains stationary, while the NO button moves to a random on-screen position whenever the user hovers it, tries to click it, or (on touch devices) taps near/on it, making it effectively unclickable.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "with two buttons below it: “YES 💜” and “NO 😢”.",
-          "The YES button should remain fixed, but when the user hovers over or tries to click the NO button, it should move to a random position on the screen so it cannot be clicked; on mobile (no hover), when she taps near or on the NO button, it should jump away."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Desktop: moving the mouse over the NO button causes it to reposition randomly within the visible viewport and remain fully on-screen.",
-        "Desktop: attempting to click the NO button (mouse down/click) also triggers a reposition before the click can complete.",
-        "Mobile: a touchstart/tap near or on the NO button triggers it to jump away; the behavior works reliably in Chrome on Android.",
-        "YES button position does not change due to NO button movement; layout remains stable."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "When the YES button is clicked, hide the original question and both buttons, and show a new centered success state containing: (1) a large message “Good Choice 😍💜”, (2) a cute meme image loaded from a placeholder image URL, and (3) a small heart explosion animation triggered at the time of the YES click.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "When YES is clicked, hide the question and both buttons, then display a cute meme image (use a placeholder image URL) along with a large message saying “Good Choice 😍💜” and include a small heart explosion animation."
-        ]
-      },
-      "acceptanceCriteria": [
-        "Clicking YES transitions to a new view/state where the question and both buttons are not visible.",
-        "The success state shows the exact text “Good Choice 😍💜” and renders an image sourced from a placeholder URL.",
-        "A heart explosion animation plays once upon entering the success state (e.g., burst of small hearts that expand/fade)."
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Ensure code quality and maintainability: keep the implementation cleanly structured and well-commented, with animation and interaction logic encapsulated (e.g., in a dedicated page component and helper functions), and ensure it runs without backend dependencies.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ],
-        "quotes": [
-          "The final output should be clean, well-structured, commented code"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Key logic (heart background animation, NO button evasive movement, YES transition, heart explosion) is commented and organized in a readable way.",
-        "The Valentine experience works as a frontend-only page (no Motoko/backend changes required)."
+        "The success-state image shown after clicking \"YES 💜\" no longer loads from \"https://via.placeholder.com/400x300/E9D5FF/9333EA?text=You+Made+My+Day!+💜\".",
+        "The photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" is included in the frontend static assets (served by the frontend) and is what renders in the success state.",
+        "The Valentine page still builds and runs without any backend dependency changes."
       ]
     }
   ],
   "constraints": [
-    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
-    "Do not use external libraries or CDNs for the Valentine page behavior (e.g., no GSAP, no external font CDNs)."
+    "Do not modify files under frontend/src/components/ui (read-only).",
+    "Keep backend unchanged (single-actor Motoko backend remains empty unless explicitly needed)."
   ],
   "nonGoals": [
-    "Implementing Internet Identity authentication.",
-    "Adding backend persistence or storing user responses.",
-    "Adding real-time/multiplayer features or chat."
+    "Adding any new interactions, screens, or copy changes beyond swapping the success-state image.",
+    "Implementing image upload from within the app (use the provided uploaded image only)."
   ],
   "imageRequirements": {
     "required": [],

@@ -1,12 +1,10 @@
 # Specification
 
 ## Summary
-**Goal:** Build a single-screen, fully responsive Valentine page with a soft purple-to-white gradient, floating heart background animations, playful YES/NO buttons, and a YES success state with a meme image and heart burst.
+**Goal:** Replace the Valentine page success-state placeholder meme image with the user-uploaded photo served as a local frontend static asset.
 
 **Planned changes:**
-- Create a centered Valentine prompt view with a purple/white gradient background and smooth floating heart animations implemented in-app (no external CDNs/libraries).
-- Add two buttons: “YES 💜” (stationary) and “NO 😢” (evasive), where NO jumps to a random on-screen position on hover/mousedown/click and on touch interactions on mobile.
-- Implement a YES success state that replaces the prompt/buttons with “Good Choice 😍💜”, a meme image loaded from a placeholder URL, and a one-time heart explosion animation.
-- Keep the code frontend-only, cleanly structured, and commented with encapsulated animation/interaction logic.
+- Add the uploaded image `WhatsApp Image 2026-02-01 at 23.13.26.jpeg` to the frontend’s static assets.
+- Update the Valentine page success-state `<img>` (shown after clicking “YES 💜”) to reference the local asset instead of the external placeholder URL.
 
-**User-visible outcome:** Users see an animated Valentine prompt with floating hearts, can easily click YES to reveal a celebratory success message with an image and heart burst, and find the NO button playfully avoids being clicked across desktop and Android Chrome.
+**User-visible outcome:** After clicking “YES 💜”, the success screen displays the uploaded photo (loaded from the app’s frontend assets) instead of the placeholder meme image.

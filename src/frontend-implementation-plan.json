@@ -1,119 +1,26 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Interactive Valentine page (frontend-only) with floating hearts and evasive NO button",
+  "title": "Replace Valentine success-state placeholder with local uploaded photo",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Build a single-screen responsive Valentine UI with gradient background, romantic font styling (no CDNs), centered prompt text, and performant floating heart background animation.",
+      "id": "REQ-5",
+      "summary": "Swap the Valentine success-state placeholder meme URL with the provided uploaded photo served as a frontend static asset.",
       "acceptanceCriteria": [
-        "On mobile and desktop viewports, the prompt is centered vertically and horizontally with consistent spacing.",
-        "Background is a purple/white gradient and includes multiple floating heart elements moving smoothly without jank.",
-        "No external libraries/CDNs are used for fonts or animations; all styling/animation is implemented within the app’s codebase (e.g., Tailwind + local CSS)."
+        "The success-state image shown after clicking \"YES 💜\" no longer loads from \"https://via.placeholder.com/400x300/E9D5FF/9333EA?text=You+Made+My+Day!+💜\".",
+        "The photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" is included in the frontend static assets (served by the frontend) and is what renders in the success state.",
+        "The Valentine page still builds and runs without any backend dependency changes."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/index.css",
+          "path": "frontend/public/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg",
           "operation": "create",
-          "description": "Add global styles needed for the Valentine page: soft purple-to-white gradient utilities/classes, a romantic local font stack (no external CDN), and CSS keyframes for smooth floating hearts animation (optimized for mobile by using transform/opacity only)."
-        },
-        {
-          "path": "frontend/src/components/valentine/FloatingHeartsBackground.tsx",
-          "operation": "create",
-          "description": "Implement a lightweight background animation component that renders multiple heart elements and animates them using CSS keyframes (transform/opacity) for smooth performance on mobile Chrome and desktop."
+          "description": "Add the provided uploaded image as a static frontend asset so it can be served locally by the frontend build."
         },
         {
           "path": "frontend/src/pages/ValentinePage.tsx",
-          "operation": "create",
-          "description": "Create the single-screen Valentine page layout with centered prompt text “Will you be my Valentine? 💜”, applying the gradient background and romantic font styling, and rendering FloatingHeartsBackground behind the content."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "create",
-          "description": "Wire the Valentine page into the app as the primary screen (single-screen experience) and ensure the page fills the viewport and remains responsive. Keep routing minimal (no additional pages unless already required elsewhere)."
-        }
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "summary": "Add YES/NO buttons where YES stays fixed and NO evades hover/click/tap by jumping to random on-screen positions while staying fully visible.",
-      "acceptanceCriteria": [
-        "Desktop: moving the mouse over the NO button causes it to reposition randomly within the visible viewport and remain fully on-screen.",
-        "Desktop: attempting to click the NO button (mouse down/click) also triggers a reposition before the click can complete.",
-        "Mobile: a touchstart/tap near or on the NO button triggers it to jump away; the behavior works reliably in Chrome on Android.",
-        "YES button position does not change due to NO button movement; layout remains stable."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/ValentinePage.tsx",
           "operation": "modify",
-          "description": "Implement the two-button interaction below the prompt: keep YES in normal document flow; render NO as an absolutely-positioned element within a full-screen relative container. Add encapsulated helper logic to compute random safe positions within the viewport (account for button dimensions and safe margins) and trigger reposition on mouseenter, pointerdown/mousedown, and touch interactions; prevent click completion by moving on pointerdown."
-        },
-        {
-          "path": "frontend/src/components/valentine/useEvasiveNoButton.ts",
-          "operation": "create",
-          "description": "Encapsulate the NO-button evasive behavior in a dedicated hook/helper (random position generation, viewport bounds clamping, event handlers, and optional near-tap detection) to keep ValentinePage clean and maintainable."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add/adjust utility classes or CSS needed for stable layout and smooth NO-button movement (e.g., will-change: transform; transition for position changes if used) while ensuring YES button layout remains stable."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "On YES click, transition to a success state with “Good Choice 😍💜”, a placeholder meme image, and a one-time heart explosion animation.",
-      "acceptanceCriteria": [
-        "Clicking YES transitions to a new view/state where the question and both buttons are not visible.",
-        "The success state shows the exact text “Good Choice 😍💜” and renders an image sourced from a placeholder URL.",
-        "A heart explosion animation plays once upon entering the success state (e.g., burst of small hearts that expand/fade)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/ValentinePage.tsx",
-          "operation": "modify",
-          "description": "Add state management to swap from the question/buttons view to a success view on YES click. In success view, render the exact message “Good Choice 😍💜”, display a meme image using a placeholder URL, and trigger a one-time heart explosion animation at the moment of transition."
-        },
-        {
-          "path": "frontend/src/components/valentine/HeartExplosion.tsx",
-          "operation": "create",
-          "description": "Create a small, self-contained heart explosion animation component that spawns a short-lived burst of small hearts on mount (or via a trigger prop), animating outward and fading using CSS keyframes (transform/opacity) and cleaning up after completion."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add CSS keyframes/styles for the heart explosion effect (burst trajectories via transforms, fade-out) ensuring the animation plays once per YES transition and remains performant."
-        }
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "summary": "Keep the implementation clean, well-structured, and well-commented, with encapsulated animation/interaction logic and no backend dependencies.",
-      "acceptanceCriteria": [
-        "Key logic (heart background animation, NO button evasive movement, YES transition, heart explosion) is commented and organized in a readable way.",
-        "The Valentine experience works as a frontend-only page (no Motoko/backend changes required)."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/pages/ValentinePage.tsx",
-          "operation": "modify",
-          "description": "Refactor and comment the Valentine flow: clearly separate presentational layout from interaction logic, document key decisions (performance, mobile pointer handling), and ensure no backend calls are introduced."
-        },
-        {
-          "path": "frontend/src/components/valentine/FloatingHeartsBackground.tsx",
-          "operation": "modify",
-          "description": "Add clear comments and small helper functions/constants for tuning heart count/speeds, and ensure rendering/animation choices prioritize mobile performance (no layout-thrashing, avoid heavy per-frame JS)."
-        },
-        {
-          "path": "frontend/src/components/valentine/useEvasiveNoButton.ts",
-          "operation": "modify",
-          "description": "Document the evasive behavior implementation (hover/pointerdown/touch-near triggers, bounds clamping) and keep the exported API minimal to maintain readability and testability."
-        },
-        {
-          "path": "frontend/src/components/valentine/HeartExplosion.tsx",
-          "operation": "modify",
-          "description": "Comment the one-shot animation lifecycle (spawn, animate, cleanup) and keep the component isolated so the Valentine page remains easy to maintain."
+          "description": "Update the success-state <img> to reference the local static asset (the file at frontend/public/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg) instead of the external placeholder URL; keep all other interactions and copy unchanged."
         }
       ]
     }

@@ -6,7 +6,7 @@ import { Button } from '../components/ui/button';
 
 /**
  * Main Valentine's Day page component with interactive YES/NO buttons.
- * Displays a romantic prompt, handles button interactions, and shows success state with heart explosion.
+ * Displays a romantic prompt, handles button interactions, and shows success state with heart explosion and uploaded photo.
  */
 export default function ValentinePage() {
   const [accepted, setAccepted] = useState(false);
@@ -61,7 +61,7 @@ export default function ValentinePage() {
             
             <div className="valentine-meme-container">
               <img
-                src="https://via.placeholder.com/400x300/E9D5FF/9333EA?text=You+Made+My+Day!+💜"
+                src="/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg"
                 alt="Cute Valentine meme"
                 className="valentine-meme-image"
               />
