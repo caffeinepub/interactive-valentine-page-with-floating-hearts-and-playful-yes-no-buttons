@@ -2,8 +2,8 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-replace-the-success-state-placeholder-meme-image-in-the-valentine-page-with-the-user-uploaded-photo-whatsapp-image-2026-02-01-at-23-13-26-jpeg-by-adding-it-as-a-frontend-static-asset-and-updating-the-success-state-img-to-reference-the-local-asset-not-an-external-url",
-      "featureTitle": "Replace the success-state placeholder meme image in the Valentine page with the user-uploaded photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" by adding it as a frontend static asset and updating the success-state <img> to reference the local asset (not an external URL).",
+      "featureId": "feature-replace-the-success-state-image-shown-after-clicking-the-yes-button-with-the-newly-uploaded-image-file-e06cf0888c8f863518b517d8e8d2177e-jpg-by-adding-it-as-a-frontend-static-asset-and-updating-the-success-state-img-in-frontend-src-pages-valentinepage-tsx-to-reference-the-local-asset-path-not-an-external-url-and-not-the-previous-whatsapp-image",
+      "featureTitle": "Replace the success-state image shown after clicking the “YES 💜” button with the newly uploaded image file `e06cf0888c8f863518b517d8e8d2177e.jpg` by adding it as a frontend static asset and updating the success-state <img> in `frontend/src/pages/ValentinePage.tsx` to reference the local asset path (not an external URL and not the previous WhatsApp image).",
       "files": [
         "frontend/src/pages/ValentinePage.tsx"
       ],
@@ -15,7 +15,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-5"
+        "REQ-6"
       ],
       "confidence": "high"
     }

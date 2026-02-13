@@ -61,7 +61,7 @@ export default function ValentinePage() {
             
             <div className="valentine-meme-container">
               <img
-                src="/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg"
+                src="/assets/e06cf0888c8f863518b517d8e8d2177e.jpg"
                 alt="Cute Valentine meme"
                 className="valentine-meme-image"
               />

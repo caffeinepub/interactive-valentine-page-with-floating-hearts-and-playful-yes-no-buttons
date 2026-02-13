@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
+  "projectStateVersion": 7,
   "summary": "Single-file interactive romantic Valentine web page (HTML/CSS/JS only) with responsive UI, animated hearts, and playful YES/NO interaction.",
   "architectural_notes": [
     "Must be a single self-contained HTML file using only vanilla HTML/CSS/JS (no external libraries/CDNs), optimized for mobile (Chrome on Android) and desktop.",
@@ -46,6 +46,14 @@
       "title": "Replace the success-state placeholder meme image in the Valentine page with the user-uploaded photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" by adding it as a frontend static asset and updating the success-state <img> to reference the local asset (not an external URL).",
       "reqIds": [
         "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-success-state-image-shown-after-clicking-the-yes-button-with-the-newly-uploaded-image-file-e06cf0888c8f863518b517d8e8d2177e-jpg-by-adding-it-as-a-frontend-static-asset-and-updating-the-success-state-img-in-frontend-src-pages-valentinepage-tsx-to-reference-the-local-asset-path-not-an-external-url-and-not-the-previous-whatsapp-image",
+      "title": "Replace the success-state image shown after clicking the “YES 💜” button with the newly uploaded image file `e06cf0888c8f863518b517d8e8d2177e.jpg` by adding it as a frontend static asset and updating the success-state <img> in `frontend/src/pages/ValentinePage.tsx` to reference the local asset path (not an external URL and not the previous WhatsApp image).",
+      "reqIds": [
+        "REQ-6"
       ],
       "version": 1
     }

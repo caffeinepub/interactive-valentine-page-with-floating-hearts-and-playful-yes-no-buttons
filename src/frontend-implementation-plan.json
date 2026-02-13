@@ -1,26 +1,26 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Replace Valentine success-state placeholder with local uploaded photo",
+  "title": "Replace Valentine success-state image with newly uploaded static asset",
   "requirements": [
     {
-      "id": "REQ-5",
-      "summary": "Swap the Valentine success-state placeholder meme URL with the provided uploaded photo served as a frontend static asset.",
+      "id": "REQ-6",
+      "summary": "Add the uploaded image as a frontend static asset and update the Valentine success-state image to reference it locally.",
       "acceptanceCriteria": [
-        "The success-state image shown after clicking \"YES 💜\" no longer loads from \"https://via.placeholder.com/400x300/E9D5FF/9333EA?text=You+Made+My+Day!+💜\".",
-        "The photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" is included in the frontend static assets (served by the frontend) and is what renders in the success state.",
-        "The Valentine page still builds and runs without any backend dependency changes."
+        "The uploaded image `e06cf0888c8f863518b517d8e8d2177e.jpg` is present in the frontend static assets (served by the frontend).",
+        "`frontend/src/pages/ValentinePage.tsx` success-state <img> `src` points to the local asset for `e06cf0888c8f863518b517d8e8d2177e.jpg` and no longer references `/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg`.",
+        "After clicking “YES 💜”, the success state renders and displays the newly uploaded image correctly in both local dev and deployed build."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg",
+          "path": "frontend/public/assets/e06cf0888c8f863518b517d8e8d2177e.jpg",
           "operation": "create",
-          "description": "Add the provided uploaded image as a static frontend asset so it can be served locally by the frontend build."
+          "description": "Add `e06cf0888c8f863518b517d8e8d2177e.jpg` to the frontend's publicly served static assets so it can be referenced via a local `/assets/...` path without any backend changes."
         },
         {
           "path": "frontend/src/pages/ValentinePage.tsx",
           "operation": "modify",
-          "description": "Update the success-state <img> to reference the local static asset (the file at frontend/public/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg) instead of the external placeholder URL; keep all other interactions and copy unchanged."
+          "description": "Update the success-state <img> `src` to reference the new local static asset path for `e06cf0888c8f863518b517d8e8d2177e.jpg`, replacing the prior `/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg` reference, without changing copy/layout/behavior beyond the image swap."
         }
       ]
     }

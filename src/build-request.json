@@ -1,34 +1,35 @@
 {
   "kind": "build_request",
-  "title": "Replace success-state placeholder meme with uploaded photo",
+  "title": "Replace Valentine success-state image with newly uploaded photo",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-5",
-      "text": "Replace the success-state placeholder meme image in the Valentine page with the user-uploaded photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" by adding it as a frontend static asset and updating the success-state <img> to reference the local asset (not an external URL).",
+      "id": "REQ-6",
+      "text": "Replace the success-state image shown after clicking the “YES 💜” button with the newly uploaded image file `e06cf0888c8f863518b517d8e8d2177e.jpg` by adding it as a frontend static asset and updating the success-state <img> in `frontend/src/pages/ValentinePage.tsx` to reference the local asset path (not an external URL and not the previous WhatsApp image).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-6"
+          "msg-1"
         ],
         "quotes": [
-          "can u add this photo  in place of that valentine meme image"
+          "could u plz replace the image with this one"
         ]
       },
       "acceptanceCriteria": [
-        "The success-state image shown after clicking \"YES 💜\" no longer loads from \"https://via.placeholder.com/400x300/E9D5FF/9333EA?text=You+Made+My+Day!+💜\".",
-        "The photo \"WhatsApp Image 2026-02-01 at 23.13.26.jpeg\" is included in the frontend static assets (served by the frontend) and is what renders in the success state.",
-        "The Valentine page still builds and runs without any backend dependency changes."
+        "The uploaded image `e06cf0888c8f863518b517d8e8d2177e.jpg` is present in the frontend static assets (served by the frontend).",
+        "`frontend/src/pages/ValentinePage.tsx` success-state <img> `src` points to the local asset for `e06cf0888c8f863518b517d8e8d2177e.jpg` and no longer references `/assets/WhatsApp Image 2026-02-01 at 23.13.26.jpeg`.",
+        "After clicking “YES 💜”, the success state renders and displays the newly uploaded image correctly in both local dev and deployed build."
       ]
     }
   ],
   "constraints": [
-    "Do not modify files under frontend/src/components/ui (read-only).",
-    "Keep backend unchanged (single-actor Motoko backend remains empty unless explicitly needed)."
+    "Do not modify any files under `frontend/src/components/ui` (read-only shadcn components).",
+    "Do not change Internet Identity hooks or other immutable frontend paths.",
+    "Keep the app frontend-only; do not add backend dependencies for serving the image."
   ],
   "nonGoals": [
-    "Adding any new interactions, screens, or copy changes beyond swapping the success-state image.",
-    "Implementing image upload from within the app (use the provided uploaded image only)."
+    "Changing the Valentine page copy, animations, button behavior, layout, or theme beyond swapping the success-state image.",
+    "Adding any backend storage or upload flow for images."
   ],
   "imageRequirements": {
     "required": [],

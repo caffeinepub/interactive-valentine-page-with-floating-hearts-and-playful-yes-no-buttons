@@ -1,6 +1,6 @@
 {
   "frontend/src/App.tsx": "Main application component that renders the single-screen Valentine's Day page without routing.",
-  "frontend/src/pages/ValentinePage.tsx": "Core Valentine page component managing question/success states, YES/NO button interactions, and rendering the romantic UI with heart animations and the uploaded photo in the success state.",
+  "frontend/src/pages/ValentinePage.tsx": "Core Valentine page component managing question/success states, YES/NO button interactions, and rendering the romantic UI with heart animations and the \"i love you this much\" stick figure image in the success state.",
   "frontend/src/components/valentine/FloatingHeartsBackground.tsx": "Background animation component rendering 15 floating hearts with staggered CSS animations optimized for mobile performance.",
   "frontend/src/components/valentine/HeartExplosion.tsx": "One-shot animation component that creates a circular burst of 12 hearts when YES is clicked.",
   "frontend/src/components/valentine/useEvasiveNoButton.ts": "Custom hook implementing the NO button evasive behavior with hover, click, and touch event handlers that reposition the button randomly within safe viewport bounds.",
